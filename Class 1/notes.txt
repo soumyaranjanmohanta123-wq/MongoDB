@@ -1,0 +1,20 @@
+sql vs mongodb:
+    monodb doesn't follow relational structure(unstructure)
+
+-store multiple data in one cell
+-derive columns
+-mongodb store the data in the form of document so we can store the data as onject in javascript
+-in sql we have table, in mongo we have collection.
+-
+
+javacripts
+-keyword
+-identifier
+-data-types
+-if-else
+-for: map(),fetch(),reduce(),sort()
+-string
+-obj
+-array
+-destructuring
+-js engine: GEC

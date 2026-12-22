@@ -1,0 +1,4 @@
+comands:
+=========
+show dbs : to view all the databases
+use mydb : this command will open the database and if the database is not exist then it create new database with that name

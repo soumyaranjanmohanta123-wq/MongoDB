@@ -28,3 +28,20 @@ Tokens In Js:
 -string:
 -array:
 -object:
+
+-operators:
+    $<:lt
+    $>:gt
+    $<=:lte
+    $>=:gte
+    $==:eq
+
+:Datatypes:
+    -string
+    -variable
+    -undefined is the default valu
+    -bigint
+        syntax: let 
+    -null
+-localscope global scope
+-crud operations:

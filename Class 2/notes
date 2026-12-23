@@ -1,4 +1,40 @@
-comands:
-=========
-show dbs : to view all the databases
-use mydb : this command will open the database and if the database is not exist then it create new database with that name
+MongoDB Shell Commands
+=======================
+
+Database commands
+-----------------
+
+1. show dbs
+   Lists databases that currently contain data. An empty database may not appear in this list.
+
+2. use mydb
+   Switches the current shell context to the database named mydb.
+   If mydb does not exist, MongoDB does not create it immediately. The database is created when data is first stored in it (or a collection is explicitly created).
+
+3. db
+   Displays the name of the current database.
+
+4. db.createCollection("users")
+   Explicitly creates a collection named users in the current database.
+
+5. show collections
+   Lists the collections in the current database.
+
+6. db.dropDatabase()
+   Deletes the current database. Use carefully because this operation is destructive.
+
+Collection and document examples
+--------------------------------
+
+1. db.users.insertOne({ name: "Asha", age: 22 })
+   Inserts one document into the users collection. If the collection does not exist, MongoDB creates it.
+
+2. db.users.find()
+   Returns documents from the users collection.
+
+3. db.users.findOne({ name: "Asha" })
+   Returns the first document matching the filter.
+
+Note:
+- MongoDB shell commands are JavaScript-like expressions.
+- Replace users, mydb, and sample values with the names and data used in your own practice.

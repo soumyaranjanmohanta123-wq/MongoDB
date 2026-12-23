@@ -1,0 +1,30 @@
+Tokens In Js:
+    -keywords: let,cons,var
+    -identifier
+    -operators
+    -datatypes
+    -literal
+    -comment
+
+
+-var declaration and initialization
+-conditional statement
+    -if
+    -if-else
+    -if-else-if
+-loops:
+    -for
+    -while
+    -do-while
+-method(function):
+    -we have 10 different ways to create funcion and 10 functions
+
+    -function declaration:
+        syntax: iden(){p}
+    -arrow function
+    -function expression
+    -anonomous function
+
+-string:
+-array:
+-object:

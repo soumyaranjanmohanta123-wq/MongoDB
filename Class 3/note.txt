@@ -1,30 +1,88 @@
-Tokens In Js:
-    -keywords: let,cons,var
-    -identifier
-    -operators
-    -datatypes
-    -literal
-    -comment
+JavaScript Notes
+================
 
+1. JavaScript Tokens
+--------------------
 
--var declaration and initialization
--conditional statement
-    -if
-    -if-else
-    -if-else-if
--loops:
-    -for
-    -while
-    -do-while
--method(function):
-    -we have 10 different ways to create funcion and 10 functions
+Tokens are the smallest meaningful units in a JavaScript program.
 
-    -function declaration:
-        syntax: iden(){p}
-    -arrow function
-    -function expression
-    -anonomous function
+- Keywords: reserved words with a special meaning, such as let, const, var, if, and function.
+- Identifiers: names given to variables, functions, classes, and other program elements.
+- Operators: symbols or keywords that perform operations, such as +, -, ===, &&, and typeof.
+- Literals: fixed values written directly in code, such as 10, "hello", true, and null.
+- Punctuators: syntax characters such as { }, ( ), [ ], ;, and ,.
+- Comments: notes ignored by the JavaScript engine. Use // for a single-line comment and /* ... */ for a multi-line comment.
 
--string:
--array:
--object:
+2. Variable Declaration and Initialization
+-------------------------------------------
+
+- Declaration introduces a variable.
+- Initialization gives a variable its first value.
+- let: block-scoped; can be reassigned.
+- const: block-scoped; cannot be reassigned. An object or array declared with const can still have its contents changed.
+- var: function-scoped (or global-scoped outside a function); avoid it in most modern code.
+
+Examples:
+let age = 22;
+const city = "Bhubaneswar";
+var course = "JavaScript";
+
+3. Conditional Statements
+-------------------------
+
+- if
+- if...else
+- if...else if...else
+- switch
+
+Example:
+if (age >= 18) {
+  console.log("Adult");
+} else {
+  console.log("Minor");
+}
+
+4. Loops
+--------
+
+- for
+- while
+- do...while
+- for...of: iterates over iterable values, such as array elements.
+- for...in: iterates over enumerable property keys, commonly used with objects.
+
+5. Functions
+------------
+
+A function is a reusable block of code. JavaScript supports several function forms; there is no fixed rule that JavaScript has exactly ten ways to create functions.
+
+Function declaration:
+function greet() {
+  console.log("Hello");
+}
+
+Function expression:
+const greetUser = function () {
+  console.log("Hello");
+};
+
+Arrow function:
+const add = (a, b) => a + b;
+
+Anonymous function:
+A function without its own name. It is often used as a function expression or callback.
+
+Method:
+A function stored as an object property.
+
+6. Strings, Arrays, and Objects
+-------------------------------
+
+- String: represents text. Example: "Hello".
+- Array: an ordered collection of values. Example: ["HTML", "CSS", "JavaScript"].
+- Object: a collection of key-value properties. Example: { name: "Asha", age: 22 }.
+- Destructuring: extracts values from arrays or properties from objects into variables.
+
+Examples:
+const [first, second] = ["HTML", "CSS"];
+const { name, age: userAge } = { name: "Asha", age: 22 };

@@ -1,20 +1,48 @@
-sql vs mongodb:
-    monodb doesn't follow relational structure(unstructure)
+SQL vs MongoDB
+===============
 
--store multiple data in one cell
--derive columns
--mongodb store the data in the form of document so we can store the data as onject in javascript
--in sql we have table, in mongo we have collection.
--
+1. SQL databases are relational databases. They organize data into tables with rows and columns.
+2. MongoDB is a document-oriented NoSQL database. It stores records as BSON documents (a binary representation of JSON).
+3. In SQL, a table is broadly comparable to a MongoDB collection.
+4. In SQL, a row is broadly comparable to a MongoDB document.
+5. MongoDB documents contain field-value pairs. A field can contain a value, an array, or an embedded document.
+6. MongoDB has a flexible schema by default. Documents in the same collection do not have to contain exactly the same fields, although consistent data design is still recommended.
+7. MongoDB does not store several unrelated values in one cell. Instead, arrays and embedded documents let one document represent related, structured data.
+8. SQL uses joins to combine related rows. MongoDB can use embedded documents, references, and aggregation stages such as $lookup, depending on the data model and access patterns.
+9. MongoDB does not use fixed table columns in the same way as a relational table. Documents have fields, and fields can vary between documents.
 
-javacripts
--keyword
--identifier
--data-types
--if-else
--for: map(),fetch(),reduce(),sort()
--string
--obj
--array
--destructuring
--js engine: GEC
+Example MongoDB document:
+{
+  name: "Asha",
+  age: 22,
+  skills: ["Python", "JavaScript"],
+  address: {
+    city: "Bhubaneswar",
+    state: "Odisha"
+  }
+}
+
+JavaScript
+==========
+
+Topics:
+- Keywords
+- Identifiers
+- Data types
+- Conditional statements (if, else if, else)
+- Loops (for, while, do...while)
+- Strings
+- Objects
+- Arrays
+- Destructuring
+
+Important array methods and browser APIs:
+- map(): creates a new array by transforming each element.
+- reduce(): combines array elements into a single result.
+- sort(): sorts the elements of an array in place by default. Use a compare function for numeric sorting.
+- fetch(): a Web API used to make network requests; it is not a loop or an array method.
+
+JavaScript execution:
+- The JavaScript engine executes JavaScript code.
+- GEC means Global Execution Context. It is created when a JavaScript program starts.
+- An execution context contains the environment needed to run code, including its variable and function bindings.

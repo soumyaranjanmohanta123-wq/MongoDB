@@ -1,30 +1,120 @@
-Tokens In Js:
-    -keywords: let,cons,var
-    -identifier
-    -operators
-    -datatypes
-    -literal
-    -comment
+JavaScript Notes (Class 3)
+==========================
 
+1. JavaScript tokens
+--------------------
 
--var declaration and initialization
--conditional statement
-    -if
-    -if-else
-    -if-else-if
--loops:
-    -for
-    -while
-    -do-while
--method(function):
-    -we have 10 different ways to create funcion and 10 functions
+Tokens are the smallest meaningful units of a JavaScript program.
 
-    -function declaration:
-        syntax: iden(){p}
-    -arrow function
-    -function expression
-    -anonomous function
+- Keywords: reserved words with a language-defined meaning, e.g. let, const, var, if, return.
+- Identifiers: names given to variables, functions, and classes, e.g. userName.
+- Operators: symbols/keywords that perform operations, e.g. +, -, ===, &&.
+- Data types: kinds of values, e.g. string, number, boolean, object, undefined, bigint, symbol.
+- Literals: values written directly in code, e.g. 10, "Hello", true, null.
+- Comments: notes ignored by the JavaScript engine: // single-line and /* multi-line */.
 
--string:
--array:
--object:
+Correction: use const (not cons).
+
+2. Variable declaration and initialization
+-------------------------------------------
+
+let age = 25;       // block-scoped; can be reassigned
+const city = "BBSR"; // block-scoped; cannot be reassigned
+var score = 90;     // function-scoped (or global outside a function)
+
+Declaration creates a binding. Initialization assigns its first value.
+
+3. Conditional statements
+-------------------------
+
+if (condition) {
+  // runs when condition is true
+} else if (anotherCondition) {
+  // runs when the first condition is false and this one is true
+} else {
+  // runs when all previous conditions are false
+}
+
+4. Loops
+--------
+
+for (let i = 0; i < 5; i++) {
+  console.log(i);
+}
+
+let i = 0;
+while (i < 5) {
+  console.log(i);
+  i++;
+}
+
+let j = 0;
+do {
+  console.log(j);
+  j++;
+} while (j < 5);
+
+- for: useful when the iteration pattern/count is known.
+- while: checks the condition before each iteration.
+- do...while: executes the body at least once, then checks the condition.
+
+5. Functions
+------------
+
+Function declaration:
+function square(n) {
+  return n * n;
+}
+
+Function expression:
+const squareExpression = function (n) {
+  return n * n;
+};
+
+Arrow function:
+const squareArrow = (n) => n * n;
+
+Anonymous function: a function without its own name, often used as a callback or function expression.
+
+A function can accept parameters and may return a value. If it has no return statement, it returns undefined.
+
+6. Strings, arrays, and objects
+-------------------------------
+
+String:
+const name = "Asha";
+
+Array:
+const skills = ["Python", "JavaScript", "MongoDB"];
+
+Object:
+const student = {
+  name: "Asha",
+  age: 22
+};
+
+7. Scope and execution example
+------------------------------
+
+let a = 10; // global/module scope in this script
+
+{
+  // block scope
+  let b = 20;
+  console.log(a); // 10: outer binding is accessible here
+  console.log(b); // 20
+}
+// b is not accessible here.
+
+function square(n) {
+  console.log("Calculating square");
+  return n ** 2;
+}
+
+console.log(square(a)); // 100
+
+Important correction:
+- let and const are block-scoped.
+- var is function-scoped, not block-scoped.
+- A function without an explicit return value returns undefined.
+- In the original practice example, square() logged the result but did not return it, so console.log(square(a)) displayed undefined. Add return n ** 2 to return the result.

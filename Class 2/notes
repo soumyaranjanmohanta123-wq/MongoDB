@@ -1,40 +1,159 @@
 MongoDB Shell Commands
 =======================
 
-Database commands
------------------
+1. Start the MongoDB Shell
+--------------------------
+mongosh
 
-1. show dbs
-   Lists databases that currently contain data. An empty database may not appear in this list.
+mongosh connects to a MongoDB deployment. A local MongoDB server must be running for a local connection.
 
-2. use mydb
-   Switches the current shell context to the database named mydb.
-   If mydb does not exist, MongoDB does not create it immediately. The database is created when data is first stored in it (or a collection is explicitly created).
+2. Database commands
+--------------------
 
-3. db
-   Displays the name of the current database.
+show dbs
+  Lists databases that currently contain data. An empty database may not appear.
 
-4. db.createCollection("users")
-   Explicitly creates a collection named users in the current database.
+use mydb
+  Switches the current shell context to the database named mydb. The database is created when data is first stored or a collection is explicitly created.
 
-5. show collections
-   Lists the collections in the current database.
+db
+  Displays the name of the current database.
 
-6. db.dropDatabase()
-   Deletes the current database. Use carefully because this operation is destructive.
+db.createCollection("users")
+  Explicitly creates a collection named users.
 
-Collection and document examples
---------------------------------
+show collections
+  Lists collections in the current database.
 
-1. db.users.insertOne({ name: "Asha", age: 22 })
-   Inserts one document into the users collection. If the collection does not exist, MongoDB creates it.
+db.dropDatabase()
+  Deletes the current database. Destructive: use carefully.
 
-2. db.users.find()
-   Returns documents from the users collection.
+3. Insert documents
+-------------------
 
-3. db.users.findOne({ name: "Asha" })
-   Returns the first document matching the filter.
+db.users.insertOne({ name: "Asha", age: 22 })
+  Inserts one document. MongoDB creates the collection if it does not exist.
 
-Note:
+db.users.insertMany([
+  { name: "Ravi", age: 24 },
+  { name: "Neha", age: 21 }
+])
+  Inserts multiple documents.
+
+4. Read / query documents
+-------------------------
+
+db.users.find()
+  Returns all documents in users.
+
+db.users.find({ name: "Asha" })
+  Finds documents whose name is Asha.
+
+db.users.findOne({ age: 22 })
+  Returns the first matching document, or null if no match exists.
+
+db.users.find({ age: { $gt: 20 } })
+  Finds users whose age is greater than 20.
+
+Useful comparison operators:
+- $eq  equal to
+- $ne  not equal to
+- $gt  greater than
+- $gte greater than or equal to
+- $lt  less than
+- $lte less than or equal to
+- $in  matches any value in an array
+- $nin matches none of the values in an array
+
+Logical operators:
+- $and, $or, $not, $nor
+
+Examples:
+db.users.find({ age: { $gte: 18, $lte: 25 } })
+db.users.find({ $or: [{ city: "Bhubaneswar" }, { age: { $lt: 20 } }] })
+db.users.find({ city: { $in: ["Bhubaneswar", "Cuttack"] } })
+
+5. Projection, sorting, and limiting
+------------------------------------
+
+db.users.find({}, { name: 1, age: 1 })
+  Includes name and age (and _id by default).
+
+db.users.find({}, { _id: 0, name: 1, age: 1 })
+  Includes only name and age, excluding _id.
+
+db.users.find().sort({ age: 1 })
+  Sorts ascending by age. Use -1 for descending.
+
+db.users.find().limit(5)
+  Returns at most five documents.
+
+db.users.find().skip(5).limit(5)
+  Skips the first five and returns the next five. Useful for simple pagination.
+
+6. Update documents
+-------------------
+
+db.users.updateOne(
+  { name: "Asha" },
+  { $set: { age: 23 } }
+)
+  Updates the first matching document.
+
+db.users.updateMany(
+  { city: "Bhubaneswar" },
+  { $set: { state: "Odisha" } }
+)
+  Updates all matching documents.
+
+db.users.updateOne(
+  { name: "Asha" },
+  { $inc: { age: 1 } }
+)
+  Increments age by one.
+
+Common update operators:
+- $set: sets a field's value.
+- $unset: removes a field.
+- $inc: increments or decrements a numeric field.
+- $rename: renames a field.
+- $push: adds an item to an array.
+- $addToSet: adds an item only if it is not already present.
+- $pull: removes matching array items.
+
+7. Delete documents
+-------------------
+
+db.users.deleteOne({ name: "Asha" })
+  Deletes the first matching document.
+
+db.users.deleteMany({ age: { $lt: 18 } })
+  Deletes all matching documents.
+
+db.users.deleteMany({})
+  Deletes every document in users. The collection remains. Destructive: verify the filter before running.
+
+8. Collections and database maintenance
+---------------------------------------
+
+db.createCollection("products")
+db.products.drop()
+db.dropDatabase()
+
+Remember:
+- drop() removes a collection.
+- dropDatabase() removes the current database.
+- deleteMany({}) removes documents but does not drop the collection.
+
+9. Quick CRUD summary
+---------------------
+
+Create  -> insertOne(), insertMany()
+Read    -> find(), findOne()
+Update  -> updateOne(), updateMany(), replaceOne()
+Delete  -> deleteOne(), deleteMany()
+
+Notes:
 - MongoDB shell commands are JavaScript-like expressions.
-- Replace users, mydb, and sample values with the names and data used in your own practice.
+- Replace users, mydb, and sample values with your own names and data.
+- Check the filter before update or delete operations.

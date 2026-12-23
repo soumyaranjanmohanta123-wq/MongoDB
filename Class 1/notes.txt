@@ -1,18 +1,33 @@
 SQL vs MongoDB
 ===============
 
-1. SQL databases are relational databases. They organize data into tables with rows and columns.
-2. MongoDB is a document-oriented NoSQL database. It stores records as BSON documents (a binary representation of JSON).
-3. In SQL, a table is broadly comparable to a MongoDB collection.
-4. In SQL, a row is broadly comparable to a MongoDB document.
-5. MongoDB documents contain field-value pairs. A field can contain a value, an array, or an embedded document.
-6. MongoDB has a flexible schema by default. Documents in the same collection do not have to contain exactly the same fields, although consistent data design is still recommended.
-7. MongoDB does not store several unrelated values in one cell. Instead, arrays and embedded documents let one document represent related, structured data.
-8. SQL uses joins to combine related rows. MongoDB can use embedded documents, references, and aggregation stages such as $lookup, depending on the data model and access patterns.
-9. MongoDB does not use fixed table columns in the same way as a relational table. Documents have fields, and fields can vary between documents.
+1. SQL databases are relational databases. They organize data into tables made of rows and columns.
+2. MongoDB is a document-oriented NoSQL database. It stores records as BSON documents (a binary-encoded representation of JSON).
+3. A SQL table is broadly comparable to a MongoDB collection.
+4. A SQL row is broadly comparable to a MongoDB document.
+5. A SQL column is broadly comparable to a field in a MongoDB document.
+6. MongoDB documents contain field-value pairs. Values can be strings, numbers, booleans, dates, arrays, embedded documents, or other BSON types.
+7. MongoDB has a flexible schema by default. Documents in one collection can have different fields, but a consistent schema is still good design.
+8. SQL commonly models relationships using foreign keys and joins. MongoDB can model related data with embedded documents, references, and aggregation stages such as $lookup.
+9. Choose embedding when related data is usually read together and its size is manageable. Choose references when data is shared, independently updated, or can grow without bound.
+10. MongoDB is not simply "SQL without tables". It has its own query language, data model, indexing, and aggregation framework.
 
-Example MongoDB document:
+SQL and MongoDB terminology
+---------------------------
+
+SQL                         MongoDB
+Database                    Database
+Table                       Collection
+Row / Record                Document
+Column                      Field
+Primary key                 _id field (unique identifier)
+JOIN                        $lookup (aggregation), or embedding/references in the data model
+
+Example MongoDB document
+------------------------
+
 {
+  _id: ObjectId("..."),
   name: "Asha",
   age: 22,
   skills: ["Python", "JavaScript"],
@@ -22,27 +37,31 @@ Example MongoDB document:
   }
 }
 
-JavaScript
-==========
+Important points:
+- MongoDB stores documents in BSON, not plain JSON.
+- Every standard MongoDB document has a unique _id field. MongoDB generates an ObjectId when one is not supplied.
+- Arrays and embedded documents allow related structured data to be stored inside a document.
+- Flexible schema does not mean data should be inconsistent. Applications should validate and standardize important fields.
+
+JavaScript foundations (supporting MongoDB shell)
+=================================================
 
 Topics:
-- Keywords
-- Identifiers
-- Data types
-- Conditional statements (if, else if, else)
-- Loops (for, while, do...while)
-- Strings
-- Objects
-- Arrays
-- Destructuring
+- Keywords, identifiers, literals, operators, and data types.
+- Conditional statements: if, else if, else.
+- Loops: for, while, do...while.
+- Strings, objects, arrays, and destructuring.
+- Functions and arrow functions.
 
-Important array methods and browser APIs:
+Important array methods and APIs:
 - map(): creates a new array by transforming each element.
-- reduce(): combines array elements into a single result.
-- sort(): sorts the elements of an array in place by default. Use a compare function for numeric sorting.
-- fetch(): a Web API used to make network requests; it is not a loop or an array method.
+- filter(): creates a new array containing elements that pass a condition.
+- reduce(): combines array elements into one accumulated value.
+- sort(): sorts an array in place by default. Use a compare function for numeric sorting.
+- fetch(): a Web API for network requests; it is not an array method.
 
 JavaScript execution:
-- The JavaScript engine executes JavaScript code.
-- GEC means Global Execution Context. It is created when a JavaScript program starts.
-- An execution context contains the environment needed to run code, including its variable and function bindings.
+- A JavaScript engine executes JavaScript code.
+- GEC means Global Execution Context. It is created when a script starts.
+- An execution context contains the environment required to execute code, including variable and function bindings.
+- MongoDB Shell (mongosh) uses JavaScript-like syntax, so JavaScript fundamentals help when writing shell commands.
